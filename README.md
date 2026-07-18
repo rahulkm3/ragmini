@@ -21,19 +21,32 @@ Author: Rahul Kumar Mandal · [causalscreen](https://github.com/rahulkm3/causals
 - **Corpus** — a self-contained Indian agri-economy knowledge base (MSP, monsoon,
   mandis, NCDEX, export bans…), tying to the author's [Trikaal](https://github.com/rahulkm3/trikaal) project.
 
-## Quick result (`examples/demo.py`, dependency-free fallback embedder)
+## Results — the harness measures what actually matters
+
+Two backends, same eval set (k=3). The **hard** slice holds queries whose surface
+words point at the *wrong* document.
+
+**Dependency-free hashing fallback** (`examples/demo.py`, zero heavy deps):
 
 | slice | n | Recall@3 | MRR |
 |---|---|---|---|
 | overall | 8 | 0.88 | 0.67 |
 | easy | 6 | 1.00 | 0.72 |
-| hard (lexical-bait) | 2 | 0.50 | 0.50 |
+| hard (lexical-bait) | 2 | **0.50** | 0.50 |
 
-The **easy 1.00 → hard 0.50** drop is the headline: even a strong pipeline loses
-ground when the query's words match the wrong document. That gap — not the
-average — is what a knowledge-base retriever must be engineered against. With
-neural embeddings (`pip install ragmini[neural]`) the hard slice improves; the
-harness is designed to quantify exactly that delta.
+**Neural embeddings** (`all-MiniLM-L6-v2`, `notebooks/ragmini_walkthrough.ipynb`):
+
+| slice | n | Recall@3 | MRR |
+|---|---|---|---|
+| overall | 8 | 0.94 | 1.00 |
+| easy | 6 | 0.92 | 1.00 |
+| hard (lexical-bait) | 2 | **1.00** | 1.00 |
+
+**The headline is the hard slice: 0.50 → 1.00.** Lexical retrieval breaks exactly
+where a query's words match the wrong document; semantic embeddings close that
+gap completely. This delta — invisible in the overall average — is the whole
+point of the harness: *measure the failure slice, not the mean.* That is the
+discipline a production knowledge-base retriever is built on.
 
 ## Use
 
