@@ -1,9 +1,9 @@
 """Retrieval evaluation: Recall@k, MRR, and a 'hard negatives' probe.
 
-Ground truth is a mapping from query -> set of relevant doc_ids. The eval scores
-whether the retriever surfaces the right documents, and separately reports
-performance on a hard-negative slice (queries whose lexical overlap points at a
-WRONG document) — the failure mode that matters for knowledge-base retrieval."""
+Ground truth maps each query -> set of relevant doc_ids. I score whether the
+retriever surfaces the right documents, and separately report the hard-negative
+slice (queries whose lexical overlap points at a WRONG document) — the failure
+mode I care about most for knowledge-base retrieval."""
 from __future__ import annotations
 
 

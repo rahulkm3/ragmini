@@ -1,8 +1,7 @@
 # ragmini
 
 A small, **honest** Retrieval-Augmented Generation (RAG) pipeline with a
-retrieval-**evaluation** harness. Built to demonstrate the parts of RAG that
-actually decide quality — chunking, embedding, vector search, and *measuring
+retrieval-**evaluation** harness. I built this to demonstrate the parts of RAG that actually decide quality — chunking, embedding, vector search, and *measuring
 retrieval* — including the failure mode that matters most for knowledge bases:
 queries whose surface words point at the wrong document.
 
@@ -19,7 +18,7 @@ Author: Rahul Kumar Mandal · [causalscreen](https://github.com/rahulkm3/causals
   queries share vocabulary with an *incorrect* document, so the easy/hard gap
   measures how much the retriever relies on *meaning* vs. lexical overlap.
 - **Corpus** — a self-contained Indian agri-economy knowledge base (MSP, monsoon,
-  mandis, NCDEX, export bans…), tying to the author's [Trikaal](https://github.com/rahulkm3/trikaal) project.
+  mandis, NCDEX, export bans…), tying to my [Trikaal](https://github.com/rahulkm3/trikaal) project.
 
 ## Results — the harness measures what actually matters
 
@@ -67,12 +66,12 @@ report = evaluate(rag, gold_set, k=5)               # Recall@k / MRR / easy vs h
 For real neural embeddings and a walk-through, see
 `notebooks/ragmini_walkthrough.ipynb` (Colab-ready).
 
-## Design notes (the honest part)
+## Design notes
 
-- **Retrieval is evaluated, not assumed.** Most RAG demos stop at "it returns
-  something." This one scores whether the *right* documents come back, and isolates
+- **I evaluate retrieval, I don't assume it.** Most RAG demos stop at "it returns
+  something." I score whether the *right* documents come back, and I isolate
   the hard-negative slice where retrieval quietly fails.
-- **Graceful degradation** is a feature: the pipeline runs with zero heavy
+- **Graceful degradation** is deliberate: the pipeline runs with zero heavy
   dependencies, then upgrades to neural embeddings when available — the fallback
   numbers above are a *floor*, not the ceiling.
 

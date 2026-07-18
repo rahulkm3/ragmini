@@ -1,4 +1,4 @@
-"""End-to-end RAG demo: index a corpus, retrieve, and evaluate retrieval quality
+"""End-to-end RAG demo: I index a corpus, retrieve, and evaluate retrieval quality
 (including a hard-negatives slice). Run: python examples/demo.py"""
 from ragmini import RAGPipeline, evaluate
 from data.corpus import DOCS, GOLD

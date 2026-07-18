@@ -1,5 +1,6 @@
-"""Embedding backends: real sentence-transformers when available, else a
-deterministic hashing embedder so the pipeline always runs (CI, no-GPU clones)."""
+"""Embedding backends. I use real sentence-transformers when available, and fall
+back to a deterministic hashing embedder so the pipeline always runs (CI, no-GPU
+clones). The fallback is weaker by design; it never touches the evaluation."""
 from __future__ import annotations
 import hashlib
 import numpy as np

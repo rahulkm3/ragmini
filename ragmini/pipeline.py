@@ -36,8 +36,8 @@ class RAGPipeline:
         return self.index.search(query, k)
 
     def answer(self, query, k=5, generator=None):
-        """Retrieve context; if a generator callable is supplied, call it with
-        (query, contexts). Otherwise return the stitched context (extractive)."""
+        """Retrieve context. If a generator callable is supplied I call it with
+        (query, contexts); otherwise I return the stitched context (extractive)."""
         hits = self.retrieve(query, k)
         context = "\n---\n".join(h["chunk"] for h in hits)
         if generator is None:

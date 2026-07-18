@@ -1,6 +1,6 @@
 """Small self-contained corpus + gold retrieval set, themed on the Indian
-agri-economy (ties to the author's Trikaal project). Kept in-repo so the demo
-runs with zero external downloads."""
+agri-economy (it ties to my Trikaal project). I keep it in-repo so the demo runs
+with zero external downloads."""
 
 DOCS = [
   {"id": "msp_wheat", "text": "The Minimum Support Price (MSP) for wheat is announced by the Government of India before each rabi sowing season. MSP sets a floor price at which government agencies procure wheat from farmers, insulating them from market price crashes. Procurement is concentrated in Punjab, Haryana, and Madhya Pradesh."},
